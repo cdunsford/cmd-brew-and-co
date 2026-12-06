@@ -24,8 +24,11 @@ export function Footer() {
           <div>
             <h2 className={titleClass}>Hours</h2>
             <ul className="text-small text-fg">
-              <li className="py-1.5">Every day, 7 am to 7 pm</li>
-              <li className="py-1.5">Fridays until 10 pm</li>
+              {cafe.hoursText.map((line) => (
+                <li key={line} className="py-1.5">
+                  {line}
+                </li>
+              ))}
             </ul>
           </div>
 

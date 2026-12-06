@@ -112,7 +112,7 @@ export default function AboutPage() {
           <SectionHeading
             id="visit-title"
             title="Come and say hello"
-            intro={`${cafe.street}, ${cafe.area}. Open every day from 7 am.`}
+            intro={`${cafe.street}, ${cafe.area}. Open Monday to Saturday.`}
           />
           <ReserveButton size="lg" />
         </div>

@@ -28,7 +28,7 @@ export default function MenuPage() {
             Menu
           </h1>
           <p className="mx-auto mt-6 max-w-[46ch] text-center text-lead text-fg-muted">
-            Coffee, pastries and light lunches, served from 7 am until close.
+            Coffee, pastries and light lunches, served from opening until close.
           </p>
         </div>
       </section>
