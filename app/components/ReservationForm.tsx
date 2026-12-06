@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { reserve } from "../actions/reserve";
 import { cafe, cafeNow } from "../data/events";
-import { addDays, BOOKING_WINDOW_DAYS, timeSlots, type ReservationState } from "../data/reservations";
+import { addDays, BOOKING_WINDOW_DAYS, nextOpenDay, timeSlots, type ReservationState } from "../data/reservations";
 import { buttonClasses } from "./Button";
 import { SelectField, TextField } from "./Field";
 import { useToast } from "./ToastProvider";
@@ -13,13 +13,18 @@ const partyOptions = Array.from({ length: cafe.maxParty }, (_, i) => {
   const n = String(i + 1);
   return { value: n, label: i === 0 ? "1 person" : `${n} people` };
 });
-const timeOptions = [{ value: "", label: "Choose a time" }, ...timeSlots()];
 
 export function ReservationForm({ onDone }: { onDone: () => void }) {
   const [state, action, pending] = useActionState(reserve, initial);
   const toast = useToast();
   // Only rendered once the dialog opens, so this runs in the browser.
   const [today] = useState(() => cafeNow().isoDate);
+  const [date, setDate] = useState(() => state.values?.date ?? nextOpenDay(today));
+  const slots = /^\d{4}-\d{2}-\d{2}$/.test(date) ? timeSlots(date) : [];
+  const timeOptions = [
+    { value: "", label: slots.length > 0 || !date ? "Choose a time" : "Closed that day" },
+    ...slots,
+  ];
 
   useEffect(() => {
     if (state.status === "success") {
@@ -55,8 +60,10 @@ export function ReservationForm({ onDone }: { onDone: () => void }) {
         type="date"
         min={today}
         max={addDays(today, BOOKING_WINDOW_DAYS)}
-        defaultValue={values?.date ?? today}
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
         error={errors.date}
+        help="Open Monday to Saturday."
       />
       <SelectField
         label="Time"

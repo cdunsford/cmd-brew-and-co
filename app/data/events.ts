@@ -1,14 +1,31 @@
 import { photos, type Photo } from "./images";
 
+export type OpeningHours = { open: number; close: number } | null;
+
+const weekdayHours: OpeningHours = { open: 6 * 60, close: 20 * 60 };
+
 /** Shop details shared by the footer, the reservation form and the events. */
 export const cafe = {
   name: "Brew & Co",
   street: "214 Court Street",
   area: "Carroll Gardens, Brooklyn, NY 11231",
   phone: "(718) 555-0142",
-  /** Reservations are taken from openHour to the last slot before closeHour. */
-  openHour: 7,
-  closeHour: 19,
+  /**
+   * Opening and closing time in minutes since midnight, indexed by weekday
+   * (0 = Sunday … 6 = Saturday). null means closed. Reservations are taken
+   * from opening to the last half-hour slot before close.
+   */
+  hours: [
+    null,
+    weekdayHours,
+    weekdayHours,
+    weekdayHours,
+    weekdayHours,
+    weekdayHours,
+    { open: 7 * 60, close: 21 * 60 },
+  ] satisfies OpeningHours[],
+  /** The hours above as shown in the footer. Keep the two in step. */
+  hoursText: ["Monday to Friday, 6 am to 8 pm", "Saturday, 7 am to 9 pm", "Sunday, closed"],
   maxParty: 8,
 };
 
@@ -31,7 +48,7 @@ export const recurringEvents: RecurringEvent[] = [
     weekday: 5,
     startHour: 19,
     startMinute: 0,
-    endHour: 22,
+    endHour: 20,
     description:
       "Songs, poems and the odd stand-up set. The sign-up sheet goes on the counter at 6:30 pm. Ten minutes each.",
     photo: photos.openMic,
