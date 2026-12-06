@@ -1,0 +1,78 @@
+.frame {
+  --r: var(--radius-media);
+  --fill: var(--tone-raised);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-frame-pad);
+}
+
+.media {
+  position: relative;
+  flex-basis: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.tab {
+  display: flex;
+  gap: 0.5rem;
+  background: var(--fill);
+}
+.bottomStart { order: 1; } /* mobile row: badge first, tiles at end */
+.topEnd { order: 2; }
+
+@media (width >= 40rem) {
+  .media { aspect-ratio: 16 / 9; }
+
+  .tab {
+    position: absolute;
+    padding: var(--spacing-frame-pad);
+  }
+  .tab::before,
+  .tab::after {
+    content: "";
+    position: absolute;
+    width: var(--r);
+    height: var(--r);
+  }
+
+  /* Top-end tab: flush with the media's top and end edges. */
+  .topEnd {
+    top: var(--spacing-frame-pad);
+    inset-inline-end: var(--spacing-frame-pad);
+    padding-block-start: 0;
+    padding-inline-end: 0;
+    border-end-start-radius: var(--r);
+  }
+  .topEnd::before { /* left of the tab, on the media's top edge */
+    top: 0;
+    inset-inline-end: 100%;
+    background: radial-gradient(circle at 0 100%, transparent var(--r), var(--fill) calc(var(--r) + 0.5px));
+  }
+  .topEnd::after { /* below the tab, on the media's end edge */
+    top: 100%;
+    inset-inline-end: 0;
+    background: radial-gradient(circle at 0 100%, transparent var(--r), var(--fill) calc(var(--r) + 0.5px));
+  }
+
+  /* Bottom-start tab: flush with the media's bottom and start edges. */
+  .bottomStart {
+    bottom: var(--spacing-frame-pad);
+    inset-inline-start: var(--spacing-frame-pad);
+    padding-block-end: 0;
+    padding-inline-start: 0;
+    border-start-end-radius: var(--r);
+  }
+  .bottomStart::before { /* above the tab */
+    bottom: 100%;
+    inset-inline-start: 0;
+    background: radial-gradient(circle at 100% 0, transparent var(--r), var(--fill) calc(var(--r) + 0.5px));
+  }
+  .bottomStart::after { /* right of the tab */
+    bottom: 0;
+    inset-inline-start: 100%;
+    background: radial-gradient(circle at 100% 0, transparent var(--r), var(--fill) calc(var(--r) + 0.5px));
+  }
+}

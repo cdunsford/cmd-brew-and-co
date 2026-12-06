@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brew & Co design system specimen</title>
+<!-- Specimen only. The app loads these fonts with next/font, not from Google's CDN. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Mirrors tokens/tokens.json. Plain CSS so this file opens without a build step. */
+:root {
+  --font-big-shoulders: "Big Shoulders";
+  --font-space-mono: "Space Mono";
+  --font-display: var(--font-big-shoulders), Impact, "Arial Narrow", sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, Menlo, monospace;
+
+  --color-espresso-950: #1e1615; --color-espresso-800: #3a2a2c; --color-espresso-600: #5e4a45;
+  --color-oat-200: #e8e0d2; --color-oat-300: #d9cdb9; --color-milk-50: #faf7f0; --color-white: #fff;
+  --color-sand-100: #e8d9bf; --color-sand-400: #c4ae8c; --color-sand-600: #8c7558;
+  --color-roast-700: #3d6b55; --color-roast-900: #1f3b31;
+  --color-mint-100: #cfe3d6; --color-mint-300: #8fd0ac; --color-cherry-600: #a33b2c;
+
+  --radius-tag: .375rem; --radius-control: .5rem; --radius-tile: .75rem; --radius-card: 1rem;
+  --radius-media: 1.375rem; --radius-frame: 2rem; --radius-panel: 2.75rem;
+  --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
+  --spacing-section: clamp(4rem, 10vw, 7.5rem);
+  --spacing-section-sm: clamp(2.5rem, 6vw, 4rem);
+  --spacing-frame-pad: .75rem;
+  --ease-pour: cubic-bezier(.2,.7,.2,1);
+}
+:root, [data-tone="oat"] { --tone-surface: var(--color-oat-200); --tone-raised: var(--color-milk-50); --tone-fg: var(--color-espresso-950); --tone-fg-muted: var(--color-espresso-600); --tone-display: var(--color-espresso-950); --tone-rule: var(--color-oat-300); --tone-focus: var(--color-espresso-800); }
+[data-tone="milk"] { --tone-surface: var(--color-milk-50); --tone-raised: var(--color-white); --tone-fg: var(--color-espresso-950); --tone-fg-muted: var(--color-espresso-600); --tone-display: var(--color-espresso-950); --tone-rule: var(--color-oat-300); --tone-focus: var(--color-espresso-800); }
+[data-tone="sand"] { --tone-surface: var(--color-sand-400); --tone-raised: var(--color-oat-200); --tone-fg: var(--color-espresso-950); --tone-fg-muted: var(--color-espresso-800); --tone-display: var(--color-espresso-950); --tone-rule: var(--color-sand-600); --tone-focus: var(--color-espresso-950); }
+[data-tone="roast"] { --tone-surface: var(--color-roast-700); --tone-raised: var(--color-roast-900); --tone-fg: var(--color-milk-50); --tone-fg-muted: var(--color-mint-100); --tone-display: var(--color-mint-300); --tone-rule: var(--color-roast-900); --tone-focus: var(--color-mint-300); }
+[data-tone="espresso"] { --tone-surface: var(--color-espresso-800); --tone-raised: var(--color-espresso-950); --tone-fg: var(--color-milk-50); --tone-fg-muted: var(--color-sand-100); --tone-display: var(--color-milk-50); --tone-rule: var(--color-espresso-600); --tone-focus: var(--color-mint-300); }
+[data-tone] { background: var(--tone-surface); color: var(--tone-fg); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--color-oat-200); color: var(--color-espresso-950); font: 400 1rem/1.65 var(--font-mono); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 850; color: var(--tone-display); text-transform: uppercase; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--tone-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+
+.sheet { max-width: 72rem; margin-inline: auto; padding-inline: var(--spacing-gutter); }
+.band { padding-block: var(--spacing-section-sm); }
+.label { font-size: .8125rem; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
+.micro { font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; }
+.small { font-size: .875rem; line-height: 1.6; }
+.muted { color: var(--tone-fg-muted); }
+.center { text-align: center; }
+.measure { max-width: 46ch; margin-inline: auto; }
+.d-hero { font-size: clamp(3.5rem, 11vw, 8.5rem); line-height: .86; letter-spacing: -.015em; }
+.d-xl { font-size: clamp(3rem, 7vw, 4.5rem); line-height: .9; letter-spacing: -.01em; }
+.d-lg { font-size: clamp(2.25rem, 5vw, 3rem); line-height: .92; }
+.d-md { font-size: 1.75rem; line-height: 1; }
+.light { font-weight: 300; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Specimen chrome: deliberately plain so the system is what you see. */
+.spec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--tone-rule); padding-bottom: .75rem; margin-bottom: 2rem; }
+.spec-head h2 { font-size: 1.75rem; line-height: 1; }
+.spec-head a { font-size: .875rem; }
+
+/* Nav */
+.nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 5.5rem; }
+.nav ul { display: flex; gap: 1.75rem; list-style: none; padding: 0; }
+.nav ul:last-child { justify-content: flex-end; }
+.nav a { text-decoration: none; padding-block: .875rem; display: inline-block; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
+@media (width < 64rem) { .nav ul.hide-sm { display: none; } .nav { grid-template-columns: auto 1fr; } .nav ul:last-child li:not(:last-child) { display: none; } }
+
+/* Logo (provisional) */
+.logo { display: inline-flex; align-items: center; font: 850 1.75rem/1 var(--font-display); text-transform: none; color: var(--tone-fg); text-decoration: none; letter-spacing: -.01em; }
+.logo .ring { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1.5px solid currentColor; border-radius: 50%; margin-left: -.35rem; padding-left: .25rem; }
+.logo-badge { display: grid; place-items: center; width: 6.5rem; height: 4.5rem; border-radius: var(--radius-tile); background: var(--color-roast-700); color: var(--color-milk-50); }
+.logo-badge .logo { color: var(--color-milk-50); font-size: 1.25rem; }
+.logo-badge .ring { width: 1.9rem; height: 1.9rem; }
+.logo-badge .ring { border-color: var(--color-mint-300); }
+
+/* Notched frame: the signature */
+.frame { --r: var(--radius-media); --fill: var(--tone-raised); position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-frame-pad); background: var(--fill); border-radius: var(--radius-frame); padding: var(--spacing-frame-pad); }
+.frame .media { flex-basis: 100%; position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; animation: pour-in 640ms var(--ease-pour) both; }
+.tab { display: flex; gap: .5rem; background: var(--fill); }
+.top-end { order: 2; }
+.bottom-start { order: 1; }
+@keyframes pour-in { from { clip-path: inset(0 0 100% 0 round var(--radius-media)); } to { clip-path: inset(0 round var(--radius-media)); } }
+@media (width >= 40rem) {
+  .frame .media { aspect-ratio: 16 / 9; }
+  .tab { position: absolute; padding: var(--spacing-frame-pad); }
+  .tab::before, .tab::after { content: ""; position: absolute; width: var(--r); height: var(--r); }
+  .top-end { top: var(--spacing-frame-pad); right: var(--spacing-frame-pad); padding-top: 0; padding-right: 0; border-bottom-left-radius: var(--r); }
+  .top-end::before { top: 0; right: 100%; background: radial-gradient(circle at 0 100%, transparent var(--r), var(--fill) calc(var(--r) + .5px)); }
+  .top-end::after { top: 100%; right: 0; background: radial-gradient(circle at 0 100%, transparent var(--r), var(--fill) calc(var(--r) + .5px)); }
+  .bottom-start { bottom: var(--spacing-frame-pad); left: var(--spacing-frame-pad); padding-bottom: 0; padding-left: 0; border-top-right-radius: var(--r); }
+  .bottom-start::before { bottom: 100%; left: 0; background: radial-gradient(circle at 100% 0, transparent var(--r), var(--fill) calc(var(--r) + .5px)); }
+  .bottom-start::after { bottom: 0; left: 100%; background: radial-gradient(circle at 100% 0, transparent var(--r), var(--fill) calc(var(--r) + .5px)); }
+}
+
+/* Photo placeholders: stand-ins for real photography. */
+.ph { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 1.25rem; color: var(--color-milk-50); font-size: .875rem; background: var(--color-espresso-600); }
+.ph.warm { background: radial-gradient(120% 90% at 30% 20%, #8a6a52 0%, #5e4a45 45%, #3a2a2c 100%); }
+.ph.light { background: radial-gradient(120% 90% at 70% 30%, #b99b7d, #7a5e4a 60%, #4b3832); }
+.ph.green { background: radial-gradient(120% 90% at 40% 30%, #6e7f72, #3c4a40 55%, #1f2a24); }
+.ph.plate { background: radial-gradient(90% 90% at 50% 55%, #d7b98f, #9a6e4a 50%, #4a3328); }
+.ph span { background: rgba(30,22,21,.7); padding: .25rem .5rem; border-radius: var(--radius-tag); }
+
+/* Icon tile */
+.tile { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-tile); background: var(--color-espresso-800); color: var(--color-milk-50); transition: background-color 120ms var(--ease-pour); }
+.tile:hover { background: var(--color-espresso-950); }
+.tile svg { width: 1.5rem; height: 1.5rem; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 2.75rem; padding-inline: 1rem; border-radius: var(--radius-control); border: 1px solid transparent; font: 400 .8125rem/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 120ms var(--ease-pour), border-color 120ms var(--ease-pour); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--color-espresso-800); color: var(--color-milk-50); }
+.btn-primary:hover { background: var(--color-espresso-950); }
+.btn-secondary { background: var(--tone-raised); color: var(--tone-fg); }
+.btn-secondary:hover { background: var(--tone-surface); border-color: var(--tone-rule); }
+.btn-ghost { background: none; color: var(--tone-fg); text-underline-offset: 4px; }
+.btn-ghost:hover { text-decoration: underline 2px; }
+.btn-on-dark { background: var(--color-milk-50); color: var(--color-espresso-950); }
+.btn-on-dark:hover { background: var(--color-oat-200); }
+.btn-lg { height: 3.25rem; padding-inline: 1.5rem; font-size: .875rem; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* Brand strip */
+.brands { list-style: none; background: var(--color-white); border-radius: var(--radius-frame); padding: 1.75rem 2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; align-items: center; justify-items: center; position: relative; }
+@media (width >= 48rem) { .brands { grid-template-columns: repeat(4, 1fr); } }
+.brands li { font: 700 1.25rem/1 var(--font-display); color: var(--color-espresso-950); opacity: .8; text-transform: uppercase; letter-spacing: .06em; }
+.brands li:nth-child(2) { font: italic 400 1.1rem/1 var(--font-mono); text-transform: none; letter-spacing: 0; }
+.brands li:nth-child(4) { font-weight: 300; font-size: 1.6rem; }
+.straddle { margin-top: -2.5rem; position: relative; }
+
+/* Product cards */
+.grid3 { display: grid; gap: 1.5rem; }
+@media (width >= 40rem) { .grid3 { grid-template-columns: repeat(2, 1fr); } }
+@media (width >= 64rem) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
+.card { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-card); padding: 1.25rem 1.25rem 0; background: var(--color-white); }
+.card.featured { background: var(--color-oat-200); }
+.card h3 { margin-top: .5rem; text-align: center; }
+.card h3 a { text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card .shot { position: relative; aspect-ratio: 4 / 5; margin-block: 1.5rem; display: grid; place-items: center; }
+.card .foot { display: flex; align-items: flex-end; justify-content: space-between; margin-inline: -1.25rem; }
+.card .foot .btn { position: relative; z-index: 1; border-radius: 0 var(--radius-control) 0 var(--radius-card); }
+.card .price { padding: 0 1.25rem 1rem 0; display: inline-flex; gap: .5rem; align-items: baseline; }
+.price s { font-size: .875rem; color: var(--tone-fg-muted); }
+.price b.sale { color: var(--color-cherry-600); }
+.pack { width: 46%; height: 78%; border-radius: .5rem .5rem .75rem .75rem; display: grid; place-items: center; text-align: center; padding: .75rem; font: 850 1rem/1 var(--font-display); text-transform: uppercase; color: var(--color-milk-50); }
+.pack.tin { border-radius: .75rem; width: 42%; }
+
+/* Photo strip */
+.strip { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+@media (width >= 48rem) { .strip { grid-template-columns: repeat(4, 1fr); } }
+.strip li { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; }
+
+/* Feature panel */
+.panel { border-radius: var(--radius-panel); padding: var(--spacing-section-sm) var(--spacing-gutter); position: relative; overflow: hidden; }
+.panel-grid { display: grid; gap: 1.5rem; }
+.panel h2 { position: relative; z-index: 1; }
+.panel .photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-media); overflow: hidden; }
+.chip { background: var(--tone-raised); color: var(--tone-fg); border-radius: var(--radius-card); padding: 1.5rem; max-width: 34ch; position: relative; margin-top: -3rem; margin-left: 1rem; }
+@media (width >= 64rem) {
+  .panel-grid { grid-template-columns: repeat(12, 1fr); align-items: start; }
+  .panel h2 { grid-column: 1 / span 5; grid-row: 1; padding-top: 3rem; }
+  .panel .photo { grid-column: 4 / span 5; grid-row: 1; margin-top: 7rem; }
+  .chip { grid-column: 7 / span 4; grid-row: 2; margin-top: -4rem; margin-left: 0; }
+}
+.doodle { position: absolute; pointer-events: none; }
+
+/* Loyalty */
+.loyal { position: relative; }
+.loyal .doodle { top: 50%; transform: translateY(-50%); width: 7.5rem; display: none; }
+@media (width >= 48rem) { .loyal .doodle { display: block; } }
+
+/* Field */
+.field label { display: block; font-size: .875rem; margin-bottom: .5rem; }
+.field input { width: 100%; height: 2.75rem; border-radius: var(--radius-control); background: var(--color-white); border: 1.5px solid var(--color-sand-600); padding-inline: .75rem; font: 400 1rem var(--font-mono); color: var(--color-espresso-950); }
+.field input::placeholder { color: var(--color-espresso-600); }
+.field input:hover { border-color: var(--color-espresso-600); }
+.field input:focus-visible { border-color: var(--color-espresso-800); }
+.field input[aria-invalid="true"] { border-color: var(--color-cherry-600); }
+.field .help { font-size: .875rem; color: var(--tone-fg-muted); margin-top: .5rem; }
+.field .err { font-size: .875rem; color: var(--color-cherry-600); margin-top: .5rem; }
+
+/* Tokens */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.swatch .chip-c { height: 4.5rem; border-radius: var(--radius-card); border: 1px solid rgba(30,22,21,.08); }
+.swatch p { font-size: .8125rem; line-height: 1.4; margin-top: .5rem; }
+.tones { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.tones > div { border-radius: var(--radius-card); padding: 1.25rem; min-height: 9rem; display: flex; flex-direction: column; justify-content: space-between; }
+.tones h3 { font-size: 1.75rem; line-height: 1; }
+.scale { display: grid; gap: 1.25rem; }
+.scale > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; border-top: 1px solid var(--tone-rule); padding-top: 1rem; }
+@media (width < 40rem) { .scale > div { grid-template-columns: 1fr; } }
+.radii { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+.radii li { width: 6.5rem; }
+.radii div { height: 5rem; background: var(--color-milk-50); border: 1.5px solid var(--color-espresso-800); }
+.radii p { font-size: .8125rem; margin-top: .5rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.two { display: grid; gap: 2rem; }
+@media (width >= 48rem) { .two { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ─── Hero (oat) ─────────────────────────────────────────── -->
+<section data-tone="oat">
+  <div class="sheet">
+    <header class="nav">
+      <ul class="label hide-sm" aria-label="Shop">
+        <li><a href="#" aria-current="page">Menu</a></li>
+        <li><a href="#">Food</a></li>
+        <li><a href="#">Our story</a></li>
+      </ul>
+      <a class="logo" href="#" aria-label="Brew & Co home">Brew<span class="ring">&amp;Co</span></a>
+      <ul class="label" aria-label="Account">
+        <li><a href="#">Account</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Cart (2)</a></li>
+      </ul>
+    </header>
+
+    <p class="label center" style="margin-top:2.5rem">Small-batch coffee, roasted every Tuesday</p>
+    <h1 class="d-hero center" style="margin-top:.75rem">Elevate your everyday brew</h1>
+
+    <figure class="frame" style="margin-top:1.5rem">
+      <div class="media"><div class="ph warm" style="justify-content:flex-end"><span>Photo: two baristas at the bar, one pouring a filter coffee</span></div></div>
+      <div class="tab top-end">
+        <a class="tile" href="#" aria-label="Shop coffee" title="Shop coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16.5"/><path d="M8 4c0 1.5 1 1.5 1 3M12 4c0 1.5 1 1.5 1 3"/></svg></a>
+        <a class="tile" href="#" aria-label="Shop pastries" title="Shop pastries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M7 8.5l1 .5M16 7.5l-.5 1M17 14l-1 .3M9 16.5l.6-.8"/></svg></a>
+        <a class="tile" href="#" aria-label="Shop beans" title="Shop beans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="10" rx="4" ry="5.5" transform="rotate(-30 9 10)"/><path d="M6.5 13.5c2-1 3-3.5 5-7"/><ellipse cx="16" cy="15" rx="3.5" ry="4.8" transform="rotate(25 16 15)"/><path d="M14 18.5c1.5-1.2 2.2-3.2 4-6.5"/></svg></a>
+        <a class="tile" href="#" aria-label="Shop brew gear" title="Shop brew gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 6H9z"/><path d="M9 9l-2 11h10L15 9"/><path d="M16 11h2v4h-1.4"/><path d="M12 3V2"/></svg></a>
+      </div>
+      <div class="tab bottom-start">
+        <div class="logo-badge"><span class="logo">Brew<span class="ring">&amp;Co</span></span></div>
+      </div>
+    </figure>
+    <div style="height:calc(var(--spacing-section-sm) + 1.5rem)"></div>
+  </div>
+</section>
+
+<!-- ─── Products (milk) ───────────────────────────────────── -->
+<section data-tone="milk" style="display:flow-root;padding-bottom:var(--spacing-section)">
+  <div class="sheet">
+    <ul class="brands straddle" aria-label="Roasters we stock">
+      <li>Northfield</li><li>Lantern &amp; Oak</li><li>Kettle Hill</li><li>Saltmarsh</li>
+    </ul>
+    <p class="micro muted center" style="margin-top:.75rem">Placeholder roaster names. Ship only stockist-supplied logos.</p>
+
+    <h2 class="d-xl center" style="margin-top:var(--spacing-section-sm);margin-bottom:2.5rem">Best sellers</h2>
+    <div class="grid3">
+      <article class="card">
+        <p class="label muted center">Medium roast</p>
+        <h3 class="d-md"><a href="#">House blend</a></h3>
+        <div class="shot"><div class="pack" style="background:#3d6b55">House<br>blend</div></div>
+        <div class="foot">
+          <button class="btn btn-secondary" style="background:var(--color-oat-200)">Add to cart</button>
+          <span class="price"><b>$18.00</b></span>
+        </div>
+      </article>
+      <article class="card featured">
+        <p class="label muted center">Dark roast</p>
+        <h3 class="d-md"><a href="#">French roast</a></h3>
+        <div class="shot"><div class="pack" style="background:#3a2a2c">French<br>roast</div></div>
+        <div class="foot">
+          <button class="btn btn-primary">Add to cart</button>
+          <span class="price"><span aria-hidden="true"><s>$24.00</s> <b class="sale">$19.00</b></span><span class="sr-only">Was $24.00, now $19.00</span></span>
+        </div>
+      </article>
+      <article class="card">
+        <p class="label muted center">Single origin</p>
+        <h3 class="d-md"><a href="#">Huila, Colombia</a></h3>
+        <div class="shot"><div class="pack tin" style="background:#a33b2c">Huila</div></div>
+        <div class="foot">
+          <button class="btn btn-secondary" style="background:var(--color-oat-200)">Add to cart</button>
+          <span class="price"><b>$22.00</b></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Pairings (oat) ────────────────────────────────────── -->
+<section data-tone="oat" style="padding-block:var(--spacing-section)">
+  <div class="sheet">
+    <h2 class="d-xl center" style="margin-bottom:2.5rem">Brew. Pair. Enjoy.</h2>
+    <ul class="strip" aria-label="Food and drink pairings">
+      <li><div class="ph light"><span>Latte art pour</span></div></li>
+      <li><div class="ph warm"><span>Cook plating pancakes</span></div></li>
+      <li><div class="ph green"><span>Noodle broth</span></div></li>
+      <li><div class="ph plate"><span>Penne, herbs</span></div></li>
+    </ul>
+
+    <div style="height:var(--spacing-section)"></div>
+
+    <section class="panel" data-tone="roast" aria-labelledby="sips">
+      <svg class="doodle" viewBox="0 0 120 80" style="top:1.5rem;right:2rem;width:10rem;color:var(--color-roast-900)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 38c2-16 18-26 34-24 15 2 25 13 24 27-1 15-15 26-32 24C22 63 10 52 12 38z"/><path d="M56 30c6-12 22-17 35-11 14 6 19 21 12 34-6 12-21 17-33 12"/><circle cx="30" cy="30" r="2.2" fill="currentColor"/><circle cx="44" cy="44" r="2.2" fill="currentColor"/><circle cx="26" cy="48" r="2" fill="currentColor"/><circle cx="50" cy="26" r="1.8" fill="currentColor"/><circle cx="84" cy="30" r="2" fill="currentColor"/><circle cx="94" cy="44" r="2.2" fill="currentColor"/></svg>
+      <div class="panel-grid">
+        <h2 id="sips" class="d-xl">Sips worth sharing</h2>
+        <div class="photo"><div class="ph warm"><span>Barista pouring cold brew from a carafe</span></div></div>
+        <div class="chip small">Great coffee is better with company. Bring a friend on Fridays and the second cup is on us.</div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ─── Loyalty (sand) ────────────────────────────────────── -->
+<section data-tone="sand" class="loyal" style="padding-block:var(--spacing-section)" aria-labelledby="club">
+  <svg class="doodle" viewBox="0 0 80 90" style="left:clamp(1rem,8vw,8rem)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 46l6 34h32l6-34"/><path d="M30 50l2 28M40 50v28M50 50l-2 28"/><path d="M14 46c-4-8 4-16 12-14 0-10 10-16 18-12 6-6 18-2 18 8 8 0 12 10 6 18z"/><path d="M40 20c0-6 4-10 8-10"/><circle cx="49" cy="9" r="3"/></svg>
+  <svg class="doodle" viewBox="0 0 110 80" style="right:clamp(1rem,8vw,8rem)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 50c10-26 34-40 50-38s38 18 44 42c-6 6-16 6-24 2-8 8-20 10-30 4-10 6-24 4-30-2-4 0-8-2-10-8z"/><path d="M34 22c4 10 6 22 4 34M56 14c2 12 2 26-2 40M78 24c-2 10-6 20-12 30"/></svg>
+  <div class="sheet center">
+    <h2 id="club" class="d-lg"><span class="light" style="display:block">Buy 10 drinks,</span><span style="display:block">get 1 free</span></h2>
+    <p class="measure" style="margin-top:1.25rem">Every handmade drink earns you a bean. Collect 10 and your next one is on us.</p>
+    <a class="btn btn-primary" href="#" style="margin-top:1.5rem">Join the club</a>
+  </div>
+</section>
+
+<!-- ─── Specimen: tokens ──────────────────────────────────── -->
+<section data-tone="milk" class="band" aria-labelledby="t-colour">
+  <div class="sheet">
+    <div class="spec-head"><h2 id="t-colour">Colour</h2><a href="tokens/tokens.json">tokens.json</a></div>
+    <ul class="swatches">
+      <li class="swatch"><div class="chip-c" style="background:#1e1615"></div><p>espresso-950<br><span class="muted">#1E1615<br>ink</span></p></li>
+      <li class="swatch"><div class="chip-c" style="background:#3a2a2c"></div><p>espresso-800<br><span class="muted">#3A2A2C<br>buttons, tiles</span></p></li>
+      <li class="swatch"><div class="chip-c" style="background:#5e4a45"></div><p>espresso-600<br><span class="muted">#5E4A45<br>muted text</span></p></li>
+      <li class="swatch"><div class="chip-c" style="background:#e8e0d2"></div><p>oat-200<br><span class="muted">#E8E0D2<br>page</span></p></li>
+      <li class="swatch"><div class="chip-c" style="background:#faf7f0"></div><p>milk-50<br><span class="muted">#FAF7F0<br>raised</span></p></li>
+      <li class="swatch"><div class="chip-c" style="background:#c4ae8c"></div><p>sand-400<br><span class="muted">#C4AE8C<br>promo band</span></p></li>
+      <li class="swatch"><div class="chip-c" style="background:#3d6b55"></div><p>roast-700<br><span class="muted">#3D6B55<br>feature</span></p></li>
+      <li class="swatch"><div class="chip-c" style="background:#8fd0ac"></div><p>mint-300<br><span class="muted">#8FD0AC<br>headline on roast</span></p></li>
+      <li class="swatch"><div class="chip-c" style="background:#a33b2c"></div><p>cherry-600<br><span class="muted">#A33B2C<br>error, sale</span></p></li>
+    </ul>
+
+    <div class="spec-head" style="margin-top:4rem"><h2>Tones</h2><span class="small muted">Set with data-tone on a section</span></div>
+    <div class="tones">
+      <div data-tone="oat"><h3>Oat</h3><p class="small muted">Default page. Muted text 6.3 : 1.</p></div>
+      <div data-tone="milk" style="border:1px solid var(--color-oat-300)"><h3>Milk</h3><p class="small muted">Products, lower page.</p></div>
+      <div data-tone="sand"><h3>Sand</h3><p class="small muted">Loyalty. Muted is espresso-800.</p></div>
+      <div data-tone="roast"><h3>Roast</h3><p class="small muted">One feature per page.</p></div>
+      <div data-tone="espresso"><h3>Espresso</h3><p class="small muted">Footer, toasts, mobile nav.</p></div>
+    </div>
+
+    <div class="spec-head" style="margin-top:4rem"><h2>Type</h2><span class="small muted">Big Shoulders 850 / 300 + Space Mono 400 / 700</span></div>
+    <div class="scale">
+      <div><span class="small muted">display-hero<br>56–136 / 0.86</span><span class="d-hero" style="font-family:var(--font-display);font-weight:850;text-transform:uppercase">Fresh Tuesday</span></div>
+      <div><span class="small muted">display-xl<br>48–72 / 0.9</span><span class="d-xl" style="font-family:var(--font-display);font-weight:850;text-transform:uppercase">Best sellers</span></div>
+      <div><span class="small muted">display-lg<br>36–48 / 0.92</span><span class="d-lg" style="font-family:var(--font-display);text-transform:uppercase"><span class="light">Buy 10 drinks,</span> <b style="font-weight:850">get 1 free</b></span></div>
+      <div><span class="small muted">display-md<br>28 / 1.0</span><span class="d-md" style="font-family:var(--font-display);font-weight:850;text-transform:uppercase">French roast</span></div>
+      <div><span class="small muted">lead<br>18 / 1.65</span><p style="font-size:1.125rem;max-width:46ch">Roasted in small batches every Tuesday and on the shelf by Wednesday morning.</p></div>
+      <div><span class="small muted">body<br>16 / 1.65</span><p style="max-width:60ch">Our house blend is a washed Colombian with a natural Ethiopian for sweetness. It tastes of milk chocolate and stone fruit, and holds up well in milk.</p></div>
+      <div><span class="small muted">small<br>14 / 1.6</span><p class="small">We'll send one email a month.</p></div>
+      <div><span class="small muted">label<br>13 / +0.04em</span><p class="label">Add to cart</p></div>
+    </div>
+
+    <div class="spec-head" style="margin-top:4rem"><h2>Radius</h2><span class="small muted">Bigger container, softer corner</span></div>
+    <ul class="radii">
+      <li><div style="border-radius:6px"></div><p>tag 6</p></li>
+      <li><div style="border-radius:8px"></div><p>control 8</p></li>
+      <li><div style="border-radius:12px"></div><p>tile 12</p></li>
+      <li><div style="border-radius:16px"></div><p>card 16</p></li>
+      <li><div style="border-radius:22px"></div><p>media 22</p></li>
+      <li><div style="border-radius:32px"></div><p>frame 32</p></li>
+      <li><div style="border-radius:44px"></div><p>panel 44</p></li>
+    </ul>
+
+    <div class="spec-head" style="margin-top:4rem"><h2>Controls</h2><a href="components/README.md">Component specs</a></div>
+    <div class="two">
+      <div>
+        <div class="row">
+          <a class="btn btn-primary" href="#">Join the club</a>
+          <button class="btn btn-secondary" style="background:var(--color-oat-200)">Add to cart</button>
+          <a class="btn btn-ghost" href="#">See the full menu</a>
+          <button class="btn btn-primary" disabled>Sold out</button>
+        </div>
+        <div class="row" style="margin-top:1rem">
+          <a class="btn btn-primary btn-lg" href="#">Checkout</a>
+        </div>
+        <div data-tone="espresso" style="margin-top:1.5rem;padding:1.25rem;border-radius:var(--radius-card)" role="status">
+          <p class="small">Added French roast to cart. <a class="btn btn-ghost" href="#" style="color:var(--color-mint-300);height:auto;padding:0 0 0 .5rem">View cart</a></p>
+        </div>
+      </div>
+      <form class="field" onsubmit="return false">
+        <label for="em">Email address</label>
+        <input id="em" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="em-help">
+        <p id="em-help" class="help">We'll send one email a month.</p>
+        <label for="pc" style="margin-top:1.25rem">Postcode</label>
+        <input id="pc" value="12" aria-invalid="true" aria-describedby="pc-err">
+        <p id="pc-err" class="err">That postcode is too short. Enter all 5 digits.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer data-tone="espresso" class="band">
+  <div class="sheet row" style="justify-content:space-between">
+    <span class="logo">Brew<span class="ring">&amp;Co</span></span>
+    <p class="micro muted">Design system specimen. Mirrors docs/design/tokens.</p>
+  </div>
+</footer>
+</body>
+</html>

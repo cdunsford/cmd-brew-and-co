@@ -1,0 +1,21 @@
+category,name,description,price,popular,house_favorite
+Espresso drinks,Espresso,"A double shot of our house blend. Notes of milk chocolate and stone fruit.",3.50,false,false
+Espresso drinks,Cortado,"Double shot cut with an equal pour of steamed milk. Small, strong and smooth.",4.50,false,false
+Espresso drinks,Cappuccino,"Double shot under a deep layer of foamed milk. 6 oz.",5.00,true,false
+Espresso drinks,Flat white,"Double ristretto with thin, silky microfoam. 8 oz.",5.25,false,false
+Espresso drinks,Latte,"Double shot with steamed milk and a thin layer of foam. 12 oz.",5.50,true,false
+Espresso drinks,Mocha,"Double shot, dark chocolate ganache made in house, and steamed milk.",6.00,false,false
+Espresso drinks,Honey cardamom latte,"Our latte sweetened with local wildflower honey and freshly ground cardamom.",6.25,true,true
+Cold drinks,Cold brew,"Single-origin Huila steeped for 18 hours. Served over ice, black or with milk.",5.00,true,false
+Cold drinks,Iced latte,"Double shot poured over ice and cold whole milk. Oat milk on request.",5.75,true,false
+Cold drinks,Espresso tonic,"Double shot over tonic water, ice and an orange twist. Bright and bitter.",5.75,false,true
+Cold drinks,Iced matcha latte,"Ceremonial-grade matcha whisked to order, over ice with your choice of milk.",6.00,false,false
+Cold drinks,Sparkling hibiscus lemonade,"Fresh lemon juice, hibiscus tea and sparkling water. Caffeine free.",4.75,false,false
+Pastries,Butter croissant,"Laminated over three days and baked every morning. Crisp outside, soft inside.",4.25,true,false
+Pastries,Almond croissant,"Twice-baked croissant filled with almond frangipane and topped with toasted almonds.",5.25,false,false
+Pastries,Cardamom bun,"Swedish-style knot rolled with cardamom butter and pearl sugar.",4.75,true,true
+Pastries,Sea salt chocolate chip cookie,"Brown butter dough, dark chocolate chunks and flaky sea salt. Baked twice a day.",3.50,false,false
+Pastries,Blueberry muffin,"Buttermilk muffin with fresh blueberries and a lemon sugar crust.",4.00,false,false
+Sandwiches,Egg and cheddar,"Soft-scrambled eggs, aged cheddar and chive butter on a toasted brioche bun. Served until 11 am.",8.50,true,false
+Sandwiches,Turkey pesto,"Roast turkey, basil pesto, provolone, tomato and arugula on ciabatta, pressed.",11.50,false,false
+Sandwiches,Caprese focaccia,"Fresh mozzarella, heirloom tomato, basil and balsamic glaze on rosemary focaccia. Vegetarian.",10.50,false,true
