@@ -50,6 +50,10 @@ export function ReservationForm({ onBooked }: { onBooked: (message: string) => v
   // Only rendered once the dialog opens, so this runs in the browser.
   const [today] = useState(() => cafeNow().isoDate);
   const [date, setDate] = useState(() => state.values?.date ?? nextOpenDay(today));
+  // Selects are controlled: React's reset after a form action would otherwise
+  // put them back to their first value and lose the guest's choice.
+  const [party, setParty] = useState("2");
+  const [time, setTime] = useState("");
   const slots = /^\d{4}-\d{2}-\d{2}$/.test(date) ? timeSlots(date) : [];
   const timeOptions = [
     { value: "", label: slots.length > 0 || !date ? "Choose a time" : "Closed that day" },
@@ -79,7 +83,8 @@ export function ReservationForm({ onBooked }: { onBooked: (message: string) => v
         label="Party size"
         name="party"
         options={partyOptions}
-        defaultValue={values?.party ?? "2"}
+        value={party}
+        onChange={(e) => setParty(e.target.value)}
         error={errors.party}
         className="sm:col-span-2"
       />
@@ -98,7 +103,8 @@ export function ReservationForm({ onBooked }: { onBooked: (message: string) => v
         label="Time"
         name="time"
         options={timeOptions}
-        defaultValue={values?.time ?? ""}
+        value={time}
+        onChange={(e) => setTime(e.target.value)}
         error={errors.time}
       />
       <div className="sm:col-span-2">
