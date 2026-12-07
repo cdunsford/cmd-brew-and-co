@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@n8n/chat": "^2.4.2",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

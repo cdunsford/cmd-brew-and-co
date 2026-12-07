@@ -3,7 +3,8 @@ import { cafe, cafeNow, dayFromIso, formatClock, formatDay } from "./events";
 export const BOOKING_WINDOW_DAYS = 60;
 
 export type ReservationValues = { name: string; party: string; date: string; time: string };
-export type ReservationErrors = Partial<Record<keyof ReservationValues, string>>;
+/** Field errors, plus `form` for a problem with the booking itself (e.g. the booking service is down). */
+export type ReservationErrors = Partial<Record<keyof ReservationValues | "form", string>>;
 
 export type ReservationState =
   | { status: "idle"; values?: ReservationValues }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Big_Shoulders, Space_Mono } from "next/font/google";
+import { ChatWidget } from "./components/ChatWidget";
 import { Footer } from "./components/Footer";
 import { NavBar } from "./components/NavBar";
 import { ReserveProvider } from "./components/ReserveProvider";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
             <main className="flex-1">{children}</main>
             <Footer />
+            <ChatWidget />
           </ReserveProvider>
         </ToastProvider>
       </body>
