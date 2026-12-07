@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   try {
     const res = await fetch(webhookUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-webhook-secret": webhookSecret },
+      headers: { "Content-Type": "application/json", "x_webhook_secret": webhookSecret },
       body: JSON.stringify({
         guest_name: values.name.trim(),
         group_size: Number(values.party),
