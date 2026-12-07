@@ -20,6 +20,9 @@ export function ChatWidget() {
       if (cancelled) return;
       app = createChat({
         webhookUrl: WEBHOOK_URL,
+        // The widget sends GET by default; the n8n Chat Trigger only answers POST,
+        // and if the first (session) request fails the input box never appears.
+        webhookConfig: { method: "POST" },
         target: "#n8n-chat",
         mode: "window",
         loadPreviousSession: true,
