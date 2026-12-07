@@ -208,3 +208,32 @@
     }
   }
 }
+
+/* n8n chat widget (app/components/ChatWidget.tsx), mapped to Brew & Co tokens. */
+:root {
+  --chat--color--primary: var(--color-roast-700);
+  --chat--color--primary-shade-50: var(--color-roast-900);
+  --chat--color--primary--shade-100: var(--color-roast-900);
+  --chat--color--secondary: var(--color-espresso-800);
+  --chat--color-secondary-shade-50: var(--color-espresso-950);
+  --chat--color-white: var(--color-white);
+  --chat--color-light: var(--color-milk-50);
+  --chat--color-light-shade-50: var(--color-oat-300);
+  --chat--color-light-shade-100: var(--color-sand-400);
+  --chat--color-medium: var(--color-oat-300);
+  --chat--color-dark: var(--color-espresso-950);
+  --chat--color-disabled: var(--color-sand-400);
+  --chat--color-typing: var(--color-espresso-600);
+  --chat--font-family: var(--font-mono);
+  --chat--border-radius: var(--radius-control);
+  --chat--window--border-radius: var(--radius-card);
+  --chat--header--background: var(--color-espresso-950);
+  --chat--header--color: var(--color-milk-50);
+  --chat--message--font-size: 0.875rem;
+  --chat--message--user--background: var(--color-roast-700);
+  --chat--message--user--color: var(--color-milk-50);
+  --chat--toggle--background: var(--color-roast-700);
+  --chat--toggle--hover--background: var(--color-roast-900);
+  --chat--toggle--active--background: var(--color-roast-900);
+  --chat--toggle--color: var(--color-milk-50);
+}
